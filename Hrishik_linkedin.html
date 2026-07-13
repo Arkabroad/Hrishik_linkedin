@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hrishik Kariyamanikkam Sathyan , LinkedIn Rebuild Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0B0F1A; --ink2: #1E2535; --blue: #1A4FD6; --blue-mid: #2563EB;
+  --blue-light: #3B82F6; --blue-pale: #EFF6FF; --blue-pale2: #DBEAFE;
+  --slate: #64748B; --slate-light: #94A3B8; --rule: #E2E8F0; --bg: #F8FAFD;
+  --white: #FFFFFF; --red-bg: #FEF2F2; --red: #991B1B; --red-mid: #DC2626;
+  --green-bg: #F0FDF4; --green: #166534; --green-mid: #16A34A;
+  --amber-bg: #FFFBEB; --amber: #92400E; --amber-mid: #D97706;
+  --serif: 'DM Serif Display', Georgia, serif; --sans: 'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.65; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 40px 100px; }
+.sidebar { width: 220px; background: var(--white); border-right: 1px solid var(--rule); position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; padding: 0 0 40px; z-index: 100; }
+.sidebar-logo { padding: 20px 20px 16px; border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
+.sidebar-brand { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 2px; }
+.sidebar-client { font-size: 13px; font-weight: 600; color: var(--ink); }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 20px; cursor: pointer; border-left: 3px solid transparent; transition: all 0.15s; }
+.nav-item:hover { background: var(--blue-pale); }
+.nav-item.active { border-left-color: var(--blue-mid); background: var(--blue-pale); }
+.nav-num { font-size: 10px; font-weight: 700; color: var(--slate-light); min-width: 20px; font-family: monospace; }
+.nav-item.active .nav-num { color: var(--blue-mid); }
+.nav-text { font-size: 12px; color: var(--slate); line-height: 1.3; }
+.nav-item.active .nav-text { color: var(--ink); font-weight: 500; }
+.main { margin-left: 220px; }
+.section { display: none; }
+.section.active { display: block; }
+@media(max-width:700px){ .sidebar { width: 100%; position: static; border-right: none; border-bottom: 1px solid var(--rule); } .main { margin-left: 0; } }
+.cover { background: var(--ink); color: white; padding: 72px 64px 56px; position: relative; overflow: hidden; min-height: 320px; }
+.cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 50%, rgba(37,99,235,0.22) 0%, transparent 65%), radial-gradient(ellipse at 15% 80%, rgba(26,79,214,0.12) 0%, transparent 50%); pointer-events: none; }
+.cover-inner { position: relative; z-index: 1; }
+.cover-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--blue-light); text-transform: uppercase; margin-bottom: 18px; }
+.cover-name { font-family: var(--serif); font-size: 52px; line-height: 1.06; color: white; margin-bottom: 16px; }
+.cover-positioning { font-size: 16px; color: rgba(255,255,255,0.58); font-weight: 300; line-height: 1.7; margin-bottom: 40px; max-width: 580px; }
+.cover-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 52px; }
+.chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.82); padding: 5px 16px; border-radius: 100px; font-size: 11.5px; font-weight: 500; }
+.chip.primary { background: var(--blue-mid); border-color: var(--blue-mid); color: white; }
+.cover-meta { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+.section-pad { padding: 64px 0 0; }
+.section-num { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--blue-mid); text-transform: uppercase; margin-bottom: 6px; }
+.section-title { font-family: var(--serif); font-size: 32px; color: var(--ink); margin-bottom: 8px; }
+.rule { height: 1px; background: var(--rule); margin: 20px 0 28px; }
+.card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 26px; margin-bottom: 16px; }
+.card-accent { border-left: 3px solid var(--blue-mid); }
+.card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.card-sub { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.copy-block { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); border-radius: 0 6px 6px 0; padding: 18px 22px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 12px; color: var(--ink2); }
+.copy-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+.callout { border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; font-size: 13px; line-height: 1.65; }
+.callout.green { background: var(--green-bg); border-left: 3px solid var(--green-mid); color: var(--green); }
+.callout.amber { background: var(--amber-bg); border-left: 3px solid var(--amber-mid); color: var(--amber); }
+.callout.red { background: var(--red-bg); border-left: 3px solid var(--red-mid); color: var(--red); }
+.callout.blue { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); color: var(--ink2); }
+.score-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.score-label { font-size: 13px; color: var(--ink2); flex: 1; }
+.score-bar-wrap { width: 140px; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.score-bar { height: 100%; border-radius: 3px; }
+.score-bad { background: var(--red-mid); }
+.score-mid { background: var(--amber-mid); }
+.score-ok { background: var(--blue-mid); }
+.score-val { font-size: 13px; font-weight: 600; width: 40px; text-align: right; }
+.skill-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.skill-pill { padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 500; }
+.skill-pill.top { background: var(--blue-mid); color: white; font-size: 13px; padding: 7px 18px; }
+.skill-pill.regular { background: var(--blue-pale2); color: var(--blue); border: 1px solid var(--blue-pale); }
+.skill-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); margin: 16px 0 10px; }
+.post-carousel { position: relative; }
+.post-slide { display: none; }
+.post-slide.active { display: block; }
+.post-card { background: white; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+.post-header { background: var(--bg); padding: 14px 20px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; }
+.post-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--blue-mid); color: white; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.post-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.post-tagline { font-size: 11.5px; color: var(--slate); margin-top: 1px; }
+.post-day-pill { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); background: var(--blue-pale2); border-radius: 100px; padding: 4px 12px; margin-left: auto; white-space: nowrap; }
+.post-body { padding: 20px 22px; font-size: 13px; line-height: 1.85; color: var(--ink2); white-space: pre-wrap; }
+.post-footer { padding: 12px 20px; border-top: 1px solid var(--rule); display: flex; justify-content: flex-end; background: var(--bg); }
+.copy-btn { font-size: 11.5px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--blue-pale); border-radius: 6px; padding: 6px 14px; cursor: pointer; letter-spacing: 0.02em; transition: background 0.15s; }
+.copy-btn:hover { background: var(--blue-pale2); }
+.copy-btn.copied { color: var(--green); border-color: var(--green-mid); background: var(--green-bg); }
+.post-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.post-nav-btn { font-size: 12px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--rule); border-radius: 6px; padding: 7px 18px; cursor: pointer; transition: background 0.15s; }
+.post-nav-btn:hover { background: var(--blue-pale); }
+.post-nav-btn:disabled { color: var(--slate-light); border-color: var(--rule); cursor: not-allowed; background: white; }
+.post-dots { display: flex; gap: 6px; align-items: center; }
+.post-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); transition: background 0.2s; }
+.post-dot.active { background: var(--blue-mid); }
+ul.plain { list-style: none; padding: 0; }
+ul.plain li { padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink2); }
+ul.plain li:last-child { border-bottom: none; }
+.checklist-group { margin-bottom: 24px; }
+.checklist-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 10px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink2); }
+.checklist-item:last-child { border-bottom: none; }
+.check-box { width: 16px; height: 16px; border: 2px solid var(--rule); border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+.company-card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 22px; margin-bottom: 12px; }
+.company-name { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.company-type { font-size: 11px; color: var(--slate); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+.company-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.company-tag { font-size: 11px; padding: 3px 10px; border-radius: 100px; background: var(--blue-pale2); color: var(--blue); font-weight: 500; }
+.company-find { font-size: 12px; color: var(--slate); margin-top: 8px; }
+p { margin-bottom: 12px; font-size: 13px; color: var(--ink2); line-height: 1.7; }
+</style>
+</head>
+<body>
+<div style="display:flex;min-height:100vh">
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-brand">Ark Abroad</div>
+      <div class="sidebar-client">Hrishik K. Sathyan</div>
+    </div>
+    <div class="nav-item active" onclick="show('s01',this)"><span class="nav-num">01</span><span class="nav-text">Where You Are Now</span></div>
+    <div class="nav-item" onclick="show('s02',this)"><span class="nav-num">02</span><span class="nav-text">Foundations</span></div>
+    <div class="nav-item" onclick="show('s03',this)"><span class="nav-num">03</span><span class="nav-text">Headline</span></div>
+    <div class="nav-item" onclick="show('s04',this)"><span class="nav-num">04</span><span class="nav-text">About Section</span></div>
+    <div class="nav-item" onclick="show('s05',this)"><span class="nav-num">05</span><span class="nav-text">Experience</span></div>
+    <div class="nav-item" onclick="show('s06',this)"><span class="nav-num">06</span><span class="nav-text">Education</span></div>
+    <div class="nav-item" onclick="show('s07',this)"><span class="nav-num">07</span><span class="nav-text">Skills</span></div>
+    <div class="nav-item" onclick="show('s08',this)"><span class="nav-num">08</span><span class="nav-text">Featured and Posts</span></div>
+    <div class="nav-item" onclick="show('s09',this)"><span class="nav-num">09</span><span class="nav-text">Who to Find</span></div>
+    <div class="nav-item" onclick="show('s10',this)"><span class="nav-num">10</span><span class="nav-text">Action Checklist</span></div>
+  </div>
+  <div class="main" style="flex:1">
+
+    <!-- S01 -->
+    <div id="s01" class="section active">
+      <div class="cover">
+        <div class="cover-inner">
+          <div class="cover-kicker">LinkedIn Rebuild Playbook</div>
+          <div class="cover-name">Hrishik Kariyamanikkam Sathyan</div>
+          <div class="cover-positioning">Two and a half years of fraud investigation, compliance monitoring, and operational risk at one of Australia's highest-volume retailers. MFin with Distinction from RMIT. The experience is real. The profile is not showing it to the right people yet.</div>
+          <div class="cover-chips">
+            <span class="chip primary">AML/CTF Analyst</span>
+            <span class="chip">Financial Crime Analyst</span>
+            <span class="chip">Compliance Analyst</span>
+            <span class="chip">Operational Risk Analyst</span>
+            <span class="chip">Melbourne, VIC</span>
+            <span class="chip">485 Visa | Full Work Rights to Jan 2029</span>
+          </div>
+          <div class="cover-meta">Prepared by Ark Abroad &nbsp;|&nbsp; July 2026</div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="section-pad">
+          <div class="section-num">Section 01</div>
+          <div class="section-title">Where you are now</div>
+          <div class="rule"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px;">
+            <div class="card">
+              <div class="card-label">Profile audit</div>
+              <div class="score-row"><span class="score-label">Headline</span><div class="score-bar-wrap"><div class="score-bar score-ok" style="width:65%"></div></div><span class="score-val">6/10</span></div>
+              <div class="score-row"><span class="score-label">About section</span><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:45%"></div></div><span class="score-val">4/10</span></div>
+              <div class="score-row"><span class="score-label">Experience</span><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:30%"></div></div><span class="score-val">3/10</span></div>
+              <div class="score-row"><span class="score-label">Skills</span><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:20%"></div></div><span class="score-val">2/10</span></div>
+              <div class="score-row"><span class="score-label">Overall</span><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:40%"></div></div><span class="score-val">4/10</span></div>
+            </div>
+            <div class="card">
+              <div class="card-label">What is costing you interviews</div>
+              <ul class="plain">
+                <li>Top skills are Bloomberg Terminal, R, Tableau , wrong signal for AML/financial crime roles</li>
+                <li>Experience bullets are numbered lists , reads like a job description, not a profile</li>
+                <li>About section is one dense block with no line breaks , most recruiters will not read it</li>
+                <li>15+ old India-based roles from 2020-2023 visible , dilutes the compliance narrative</li>
+                <li>Customer Service Supervisor role on LinkedIn has no detail at all</li>
+                <li>Resume and LinkedIn role dates are inconsistent across multiple entries</li>
+                <li>Featured section appears unused</li>
+                <li>FinatriX description on LinkedIn is generic , no substance on what it actually produces</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-label">What is working</div>
+              <ul class="plain">
+                <li>45% to 89% compliance uplift in six weeks is a concrete, memorable number</li>
+                <li>Fraud investigation experience (8 fraudulent docs, rewards abuse case) is rare at this level</li>
+                <li>MFin with Distinction from RMIT is a strong local credential</li>
+                <li>AML/CTF, KYC, CDD, EDD, SMR correctly listed throughout</li>
+                <li>LinkedIn headline names the right target areas</li>
+                <li>Visa and work rights clearly stated</li>
+                <li>CAMS candidacy signals serious intent to the market</li>
+              </ul>
+            </div>
+          </div>
+          <p>The underlying experience is strong. Two and a half years of documented fraud investigation and compliance work in a regulated, high-volume environment is not easy to find at analyst entry level. The profile is not communicating it. The numbered list format, dense About block, and wrong pinned skills are all filtering him out before a recruiter reads past the first scroll. This rebuild fixes the presentation without changing the substance.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- S02 -->
+    <div id="s02" class="section">
+      <div class="container">
+        <div class="section-pad">
+          <div class="section-num">Section 02</div>
+          <div class="section-title">Profile foundations</div>
+          <div class="rule"></div>
+          <div class="two-col">
+            <div class="card card-accent">
+              <div class="card-label">Photo</div>
+              <ul class="plain">
+                <li>Plain or neutral background (white, light grey, or soft navy)</li>
+                <li>Face fills at least 60% of the frame</li>
+                <li>Business or smart casual , no retail uniform</li>
+                <li>Natural light preferred, square crop, 800x800px minimum</li>
+              </ul>
+            </div>
+            <div class="card card-accent">
+              <div class="card-label">Banner</div>
+              <div style="font-size:13px;color:var(--ink2);margin-bottom:10px;">Use Canva. Dark background (navy or charcoal), 1584x396px.</div>
+              <div class="copy-label">Banner text</div>
+              <div class="copy-block">AML/CTF | Financial Crime | Operational Risk | Compliance
+MFin (Distinction) , RMIT University | Subclass 485 | Full Work Rights to Jan 2029</div>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card card-accent">
+              <div class="card-label">Profile URL</div>
+              <div style="font-size:13px;color:var(--ink2);margin-bottom:8px;">Current: <code style="background:var(--bg);padding:2px 6px;border-radius:4px;font-size:12px;">linkedin.com/in/hrishik-ks</code></div>
+              <div class="copy-label">Keep this URL , it is clean and works</div>
+              <div class="copy-block">linkedin.com/in/hrishik-ks</div>
+              <div style="font-size:12px;color:var(--slate);margin-top:6px;">No change needed. It is already readable and professional.</div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-label">Open to Work settings</div>
+              <ul class="plain">
+                <li>Mode: Recruiters Only</li>
+                <li>AML/CTF Analyst</li>
+                <li>Financial Crime Analyst</li>
+                <li>Compliance Analyst</li>
+                <li>Operational Risk Analyst</li>
+                <li>Fraud Analyst</li>
+                <li>KYC Analyst</li>
+                <li>Location: Melbourne, VIC</li>
+                <li>On-site and Hybrid</li>
+                <li>Full-time, immediately available</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S03 -->
+    <div id="s03" class="section">
+      <div class="container">
+        <div class="section-pad">
+          <div class="section-num">Section 03</div>
+          <div class="section-title">Headline</div>
+          <div class="rule"></div>
+          <div class="copy-label">Primary headline , paste this in</div>
+          <div class="copy-block">AML/CTF Analyst | Financial Crime | Operational Risk | KYC, CDD, Transaction Monitoring | MFin (Distinction) , RMIT | Melbourne, VIC | Full Work Rights to Jan 2029</div>
+          <p style="font-size:12px;color:var(--slate);">Opens with the exact search term financial crime recruiters use, lists the core competency stack, names the credential with university, closes with location and visa. No "Available Now." No "Aspiring."</p>
+
+          <div class="copy-label" style="margin-top:20px;">Alternate headline , leads with the investigation differentiator</div>
+          <div class="copy-block">Fraud Investigator and AML/CTF Analyst | Compliance Monitoring | Operational Risk | MFin (Distinction) RMIT | 2+ Years Regulated Environment | Melbourne | Full Work Rights</div>
+          <p style="font-size:12px;color:var(--slate);">Use this if roles you are targeting emphasise fraud detection and investigation over pure AML compliance. Test the primary first , AML/CTF Analyst is the higher-volume search term in Australia right now.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- S04 -->
+    <div id="s04" class="section">
+      <div class="container">
+        <div class="section-pad">
+          <div class="section-num">Section 04</div>
+          <div class="section-title">About section</div>
+          <div class="rule"></div>
+          <div class="copy-label">Paste into LinkedIn , About</div>
+          <div class="copy-block">Compliance looks simple until you are the one deciding whether to escalate.
+
+I have spent two and a half years making that call. At Woolworths, I investigated fraudulent documentation, tracked a six-month rewards abuse case involving 72,000 points, and ran cash discrepancy investigations using transaction records and CCTV review. Not theory. Actual cases with structured findings, formal escalation, and documented outcomes.
+
+Acting as Customer Service Manager across six weeks, I led a 72-person team and moved SCO compliance from 45% to 89% through KPI monitoring and process fixes. That is an operational risk and control story as much as it is a retail one.
+
+Alongside that, I hold an MFin with Distinction from RMIT, with academic projects in Probability of Default modelling, VaR backtesting using Kupiec's Test, and yield curve modelling in Python. I am a CAMS candidate with a working knowledge of AML/CTF frameworks, KYC, CDD, EDD, transaction monitoring, SMR, sanctions screening, and PEP screening.
+
+What I bring:
+Fraud investigation and financial crime pattern recognition, applied in a live regulated environment
+AML/CTF and compliance monitoring, including documentation and escalation protocols
+Quantitative risk modelling in Python and Excel, with exposure to credit and market risk frameworks
+The discipline to manage competing priorities under pressure and document everything correctly
+
+Targeting AML/CTF Analyst, Financial Crime Analyst, Compliance Analyst, and Operational Risk roles in Melbourne.
+hrishik.offl@gmail.com | +61 481 758 243</div>
+          <div class="callout amber" style="margin-top:12px;">Word count: 218. Keep it under 220. Do not add to this. The numbered list that currently sits in the About section needs to be removed entirely and replaced with this copy.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S05 -->
+    <div id="s05" class="section">
+      <div class="container">
+        <div class="section-pad">
+          <div class="section-num">Section 05</div>
+          <div class="section-title">Experience</div>
+          <div class="rule"></div>
+          <div class="callout blue">The current LinkedIn experience section uses numbered lists throughout. Replace every role with the bullet format below. Numbered lists read like a job description. Bullet points read like a professional who knows what they did.</div>
+
+          <div class="card card-accent" style="margin-top:20px;">
+            <div class="card-title">Assistant Customer Service Manager</div>
+            <div class="card-sub">Woolworths Group Limited &nbsp;|&nbsp; Jan 2026 - Present &nbsp;|&nbsp; Melbourne, VIC</div>
+            <div style="font-size:12px;color:var(--ink2);margin-bottom:10px;">Woolworths Group is Australia's largest supermarket chain. This store operates at one of the highest transaction volumes in the network, with frontline compliance, cash management, and fraud prevention responsibilities embedded in daily operations.</div>
+            <ul style="padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.8;">
+              <li>Acted as Customer Service Manager for six weeks during a leadership transition, overseeing compliance, rostering, and risk management for a 72-person team</li>
+              <li>Improved SCO compliance from 45% to 89% through KPI monitoring, root cause analysis, and targeted process changes</li>
+              <li>Investigated cash discrepancies using transaction records, register analysis, and CCTV review, escalating findings through formal reporting channels</li>
+              <li>Identified and escalated eight fraudulent medical certificates through document verification and pattern recognition, independently confirming findings with issuing clinics before HR referral</li>
+              <li>Investigated a six-month rewards-points abuse case involving approximately 72,000 points, compiling structured evidence and escalating to the State Loss Lead with full documentation</li>
+            </ul>
+            <div style="font-size:11px;color:var(--slate);margin-top:10px;font-style:italic;">Tools: compliance monitoring, fraud investigation, KPI reporting, operational risk management, escalation protocols, audit-ready documentation</div>
+          </div>
+
+          <div class="card card-accent">
+            <div class="card-title">Store Services and Compliance Officer</div>
+            <div class="card-sub">Woolworths Group Limited &nbsp;|&nbsp; Mar 2024 - Jan 2026 &nbsp;|&nbsp; Melbourne, VIC</div>
+            <div style="font-size:12px;color:var(--ink2);margin-bottom:10px;">Dedicated compliance and risk function within a high-volume regulated retail environment, responsible for reconciliations, discrepancy investigation, internal controls, and audit documentation.</div>
+            <ul style="padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.8;">
+              <li>Conducted compliance reviews, reconciliations, and discrepancy investigations to maintain internal control standards across daily operations</li>
+              <li>Monitored financial and operational transactions to identify irregularities, fraud indicators, suspicious activity, and compliance risks</li>
+              <li>Maintained audit-ready records aligned with organisational procedures and internal control frameworks, supporting corrective action and escalation processes</li>
+              <li>Elected Health and Safety Representative (HSR) Chairperson, representing 72+ staff on workplace risk and compliance matters</li>
+            </ul>
+            <div style="font-size:11px;color:var(--slate);margin-top:10px;font-style:italic;">Tools: compliance monitoring, reconciliations, discrepancy investigation, internal controls, risk reporting, audit documentation</div>
+            <div class="callout amber" style="margin-top:12px;">Note: LinkedIn currently has this role split across multiple overlapping entries with inconsistent dates. Consolidate into this single entry covering Mar 2024 to Jan 2026. Remove the separate "Customer Service Team Member" entry from LinkedIn , it weakens the compliance narrative.</div>
+          </div>
+
+          <div class="card card-accent">
+            <div class="card-title">Co-Founder</div>
+            <div class="card-sub">FinatriX &nbsp;|&nbsp; May 2025 - Present</div>
+            <div style="font-size:12px;color:var(--ink2);margin-bottom:10px;">A financial intelligence platform producing structured risk commentary, AML/CTF regulatory analysis, and macroeconomic insights for finance professionals and students in Australia.</div>
+            <ul style="padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.8;">
+              <li>Produced structured financial risk reports covering AML/CTF regulatory developments, credit risk indicators, and macroeconomic analysis relevant to Australian banking and financial services</li>
+              <li>Applied risk governance principles to platform operations, including data integrity controls, information security protocols, and content compliance standards</li>
+              <li>Developed analytical commentary on financial crime trends and AUSTRAC regulatory changes, building credibility with a growing professional audience</li>
+            </ul>
+            <div style="font-size:11px;color:var(--slate);margin-top:10px;font-style:italic;">Tools: financial risk analysis, AML/CTF regulatory research, structured reporting, macroeconomic analysis</div>
+          </div>
+
+          <div style="margin-top:24px;">
+            <div class="card-label">Academic projects , add as a separate Projects section on LinkedIn</div>
+            <div class="card" style="margin-top:8px;">
+              <div class="card-title">Credit Risk Modelling , Probability of Default</div>
+              <div class="card-sub">RMIT University MFin Academic Project</div>
+              <ul style="padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.8;">
+                <li>Built and validated a Probability of Default model using logistic regression, incorporating borrower characteristics, loan features, and macroeconomic indicators</li>
+                <li>Applied data cleaning, feature engineering, and model validation techniques to improve predictive performance across the credit risk framework</li>
+              </ul>
+            </div>
+            <div class="card" style="margin-top:8px;">
+              <div class="card-title">VaR Backtesting , Kupiec's Test and Basel Traffic Light</div>
+              <div class="card-sub">RMIT University MFin Academic Project</div>
+              <ul style="padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.8;">
+                <li>Applied Kupiec's Proportion of Failures test and the Basel Traffic Light approach to backtest VaR models using historical portfolio loss data</li>
+                <li>Quantified VaR breaches and classified risk zones to support market risk monitoring and regulatory compliance assessment</li>
+              </ul>
+            </div>
+            <div class="card" style="margin-top:8px;">
+              <div class="card-title">Yield Curve Modelling in Python</div>
+              <div class="card-sub">RMIT University MFin Academic Project</div>
+              <ul style="padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.8;">
+                <li>Implemented cubic spline interpolation in Python to model and smooth yield curves for fixed income analysis using Pandas and Matplotlib</li>
+                <li>Automated interpolation for missing maturities and produced structured visualisations supporting fixed income pricing and continuous yield estimation</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout red" style="margin-top:24px;">Remove from LinkedIn: all roles prior to Woolworths Group that are not relevant to financial crime or compliance , this includes the IIT Delhi campus ambassador, social media manager roles, UN intern from 2020, Internshala marketing, Skillbee operations, and all other 2020-2023 India-based entries. They dilute the compliance story and raise questions instead of building credibility. Keep: Woolworths, FinatriX, Goldman Sachs Risk Job Simulation (under Licences). The independent trading and Larsen and Toubro roles can stay as one-line entries if needed for timeline continuity, but should not be featured prominently.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S06 -->
+    <div id="s06" class="section">
+      <div class="container">
+        <div class="section-pad">
+          <div class="section-num">Section 06</div>
+          <div class="section-title">Education and certifications</div>
+          <div class="rule"></div>
+          <div class="two-col">
+            <div class="card card-accent">
+              <div class="card-title">Master of Finance (with Distinction)</div>
+              <div class="card-sub">RMIT University &nbsp;|&nbsp; Melbourne, VIC &nbsp;|&nbsp; Feb 2024 - Dec 2025</div>
+              <p style="margin:0;font-size:13px;color:var(--ink2);">GPA 3.0/4.0. High Distinctions in Quantitative Financial Methods and Modelling, and Financial Technology and Analytics. Covered Fixed Income and Credit Analysis, Sustainable Financial Risk Management, Financial Econometrics, and Corporate Financial Management. RUSU Volunteer, recognised 2024 and 2025.</p>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title">Bachelor of Commerce</div>
+              <div class="card-sub">Bishop Heber College &nbsp;|&nbsp; Tiruchirappalli, India &nbsp;|&nbsp; 2020 - 2023</div>
+              <p style="margin:0;font-size:13px;color:var(--ink2);">Foundation in commerce, accounting, and business. Awards include Joint Treasurer and President, Department of Commerce, recognising leadership and financial governance at student level.</p>
+            </div>
+          </div>
+
+          <div class="card-label" style="margin-top:20px;">Certifications and licences</div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-title">CAMS Candidate</div>
+              <div class="card-sub">ACAMS | Target: 2026</div>
+              <p style="margin:0;font-size:12px;color:var(--slate);">List under Licences and Certifications with expected date. CAMS is the global benchmark for AML practitioners. Naming it signals serious intent to financial crime hiring managers in Australia.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">Goldman Sachs Risk Job Simulation</div>
+              <div class="card-sub">Forage</div>
+              <p style="margin:0;font-size:12px;color:var(--slate);">Keep this. It is visible proof of applied risk methodology from a recognised institution and relevant to analyst-level financial crime roles.</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-title">Financial Markets</div>
+              <div class="card-sub">Yale University</div>
+              <p style="margin:0;font-size:12px;color:var(--slate);">Keep and list correctly as "Financial Markets , Yale University." Confirms theoretical grounding relevant to market risk and compliance roles.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">Portfolio and Risk Management</div>
+              <div class="card-sub">University of Geneva</div>
+              <p style="margin:0;font-size:12px;color:var(--slate);">Keep. Directly relevant to the risk analyst positioning.</p>
+            </div>
+          </div>
+          <div class="callout amber">The certifications currently showing on LinkedIn include "The Future of Payment Technologies," "Strategic Management Capstone," and "Investment Banking Virtual Experience." Remove these. They are not relevant to AML/compliance roles and take up space from what actually matters.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S07 -->
+    <div id="s07" class="section">
+      <div class="container">
+        <div class="section-pad">
+          <div class="section-num">Section 07</div>
+          <div class="section-title">Skills</div>
+          <div class="rule"></div>
+          <div class="card-label">Top 5 skills , pin these in this order</div>
+          <div class="skill-pills">
+            <span class="skill-pill top">AML/CTF Compliance</span>
+            <span class="skill-pill top">Financial Crime Investigation</span>
+            <span class="skill-pill top">KYC and Customer Due Diligence</span>
+            <span class="skill-pill top">Operational Risk Management</span>
+            <span class="skill-pill top">Transaction Monitoring</span>
+          </div>
+          <div class="callout red">Remove Bloomberg Terminal, R, and Tableau from the pinned top 5. These are being seen first by every recruiter who visits your profile. They signal a quant or data analyst, not an AML/financial crime professional. The rebuild puts the right skills at the top.</div>
+
+          <div class="skill-group-label">Financial Crime and Compliance</div>
+          <div class="skill-pills">
+            <span class="skill-pill regular">AML/CTF Frameworks</span>
+            <span class="skill-pill regular">KYC</span>
+            <span class="skill-pill regular">Customer Due Diligence (CDD)</span>
+            <span class="skill-pill regular">Enhanced Due Diligence (EDD)</span>
+            <span class="skill-pill regular">Sanctions Screening</span>
+            <span class="skill-pill regular">PEP Screening</span>
+            <span class="skill-pill regular">Suspicious Matter Reporting (SMR)</span>
+            <span class="skill-pill regular">Fraud Detection</span>
+            <span class="skill-pill regular">Internal Controls</span>
+            <span class="skill-pill regular">Compliance Monitoring</span>
+          </div>
+
+          <div class="skill-group-label">Technical and Analytical</div>
+          <div class="skill-pills">
+            <span class="skill-pill regular">Python (Pandas, NumPy, Matplotlib)</span>
+            <span class="skill-pill regular">Excel (Pivot Tables, Solver, VLOOKUP)</span>
+            <span class="skill-pill regular">Power BI</span>
+            <span class="skill-pill regular">Tableau</span>
+            <span class="skill-pill regular">SQL (developing)</span>
+            <span class="skill-pill regular">Credit Risk Modelling</span>
+            <span class="skill-pill regular">VaR Backtesting</span>
+            <span class="skill-pill regular">Data Reconciliation</span>
+          </div>
+
+          <div class="skill-group-label">Risk and Governance</div>
+          <div class="skill-pills">
+            <span class="skill-pill regular">Audit-Ready Documentation</span>
+            <span class="skill-pill regular">Risk-Based Reporting</span>
+            <span class="skill-pill regular">Discrepancy Investigation</span>
+            <span class="skill-pill regular">Escalation Protocols</span>
+            <span class="skill-pill regular">Issue Remediation</span>
+            <span class="skill-pill regular">Regulatory Reporting Support</span>
+          </div>
+
+          <div class="card-label" style="margin-top:24px;">Languages</div>
+          <div class="three-col">
+            <div class="card">
+              <div class="card-title">English</div>
+              <div class="card-sub" style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">Full professional proficiency</div>
+              <p style="margin:0;font-size:12px;color:var(--ink2);">Working and academic language across all Australian roles and qualifications.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">Tamil</div>
+              <div class="card-sub" style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">Native</div>
+              <p style="margin:0;font-size:12px;color:var(--ink2);">Useful for community engagement and CALD customer due diligence contexts in Melbourne's diverse financial services market.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">Hindi</div>
+              <div class="card-sub" style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">Conversational</div>
+              <p style="margin:0;font-size:12px;color:var(--ink2);">Extends reach in multicultural banking and compliance environments across Australia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S08 -->
+    <div id="s08" class="section">
+      <div class="container">
+        <div class="section-pad">
+          <div class="section-num">Section 08</div>
+          <div class="section-title">Featured section and posts</div>
+          <div class="rule"></div>
+          <div class="card-label">Featured section , three pins</div>
+          <div class="three-col">
+            <div class="card">
+              <div class="card-label">Pin 1</div>
+              <div class="card-title">Day 1 post</div>
+              <p style="margin:0;font-size:12px;color:var(--ink2);">Pin as soon as it goes live. First thing a recruiter sees when they scroll past the About section.</p>
+            </div>
+            <div class="card">
+              <div class="card-label">Pin 2</div>
+              <div class="card-title">VaR Backtesting project document</div>
+              <p style="margin:0;font-size:12px;color:var(--ink2);">Upload the academic report or methodology summary as a PDF. Title it: "VaR Backtesting , Kupiec's Test and Basel Traffic Light Approach, RMIT MFin." This is your strongest technical credential in a tangible format.</p>
+            </div>
+            <div class="card">
+              <div class="card-label">Pin 3</div>
+              <div class="card-title">Goldman Sachs Risk Job Simulation certificate or FinatriX publication</div>
+              <p style="margin:0;font-size:12px;color:var(--ink2);">Pin the GS certificate if you have it as a shareable link or PDF. Alternatively, pin a FinatriX risk report or AML/CTF regulatory commentary you have published. Either works , the goal is a third item that signals applied financial crime knowledge.</p>
+            </div>
+          </div>
+
+          <div class="card-label" style="margin-top:28px;">Content , three posts, ten days</div>
+          <p>These posts are not about announcing a job search. They establish you as someone who understands how AML and financial crime actually work in Australia. The profile handles the job search signal. The posts handle authority.</p>
+
+          <div class="post-carousel">
+            <div class="post-slides">
+              <div class="post-slide active">
+                <div class="post-card">
+                  <div class="post-header">
+                    <div class="post-avatar">HK</div>
+                    <div>
+                      <div class="post-name">Hrishik Kariyamanikkam Sathyan</div>
+                      <div class="post-tagline">AML/CTF Analyst | Financial Crime | Operational Risk</div>
+                    </div>
+                    <div class="post-day-pill">Day 1</div>
+                  </div>
+                  <div class="post-body">Most compliance failures are not failures of knowledge. They are failures of escalation.
+
+I found that out while working in a high-volume regulated environment, where I investigated fraud cases including falsified documentation and suspicious transaction patterns.
+
+The knowledge of what to look for was not the hard part. The hard part was building a case that would hold up. Documenting every step. Getting the right information to the right people in a way that triggered action.
+
+Investigators who understand AML frameworks are useful. Investigators who can document findings, manage the escalation chain, and maintain audit-ready records are the ones who close cases.
+
+That distinction matters more than most job descriptions acknowledge.
+
+What has been your experience with escalation breakdowns inside compliance teams?</div>
+                  <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+                </div>
+              </div>
+
+              <div class="post-slide">
+                <div class="post-card">
+                  <div class="post-header">
+                    <div class="post-avatar">HK</div>
+                    <div>
+                      <div class="post-name">Hrishik Kariyamanikkam Sathyan</div>
+                      <div class="post-tagline">AML/CTF Analyst | Financial Crime | Operational Risk</div>
+                    </div>
+                    <div class="post-day-pill">Day 5</div>
+                  </div>
+                  <div class="post-body">I once spent six months building a case before I could close it.
+
+A rewards abuse pattern. Not a single large incident, but a sustained series of small ones that added up to around 72,000 points over time. The kind of thing that looks like normal variation until you track it long enough to see the structure.
+
+The investigation required transaction-level analysis, timeline reconstruction, and documentation that held up when escalated to a specialist team.
+
+What I took away from it: pattern recognition in financial crime is not about catching the big thing. It is about recognising when a series of small things is not random.
+
+That is exactly what transaction monitoring is supposed to do. And it is harder than it sounds when the volume is high and the anomalies are subtle.
+
+What patterns in your work have taken the longest to surface?</div>
+                  <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+                </div>
+              </div>
+
+              <div class="post-slide">
+                <div class="post-card">
+                  <div class="post-header">
+                    <div class="post-avatar">HK</div>
+                    <div>
+                      <div class="post-name">Hrishik Kariyamanikkam Sathyan</div>
+                      <div class="post-tagline">AML/CTF Analyst | Financial Crime | Operational Risk</div>
+                    </div>
+                    <div class="post-day-pill">Day 10</div>
+                  </div>
+                  <div class="post-body">From July 2026, roughly 80,000 new businesses in Australia fall under AML/CTF reporting obligations for the first time.
+
+Real estate agents. Lawyers. Accountants. Dealers in precious metals.
+
+These are sectors with no existing compliance infrastructure, no dedicated compliance officers, and no experience submitting Suspicious Matter Reports to AUSTRAC.
+
+The demand for people who understand AML frameworks, KYC, CDD, and transaction monitoring is about to increase significantly across sectors that have never had to think about any of this before.
+
+The reform was years in the making. The practical implementation is happening now.
+
+For compliance professionals in Australia, that is not a threat. It is a market signal.
+
+How are organisations in your sector preparing for the tranche 2 changes?</div>
+                  <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+                </div>
+              </div>
+            </div>
+            <div class="post-nav">
+              <button class="post-nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>Previous</button>
+              <div class="post-dots">
+                <div class="post-dot active" id="dot-0"></div>
+                <div class="post-dot" id="dot-1"></div>
+                <div class="post-dot" id="dot-2"></div>
+              </div>
+              <button class="post-nav-btn" id="nextBtn" onclick="changeSlide(1)">Next</button>
+            </div>
+          </div>
+          <p style="margin-top:20px;font-size:12px;color:var(--slate);">After the ten days: post twice a week, engage daily with posts from AML practitioners, compliance managers, and AUSTRAC-adjacent accounts. That is the entire content strategy.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- S09 -->
+    <div id="s09" class="section">
+      <div class="container">
+        <div class="section-pad">
+          <div class="section-num">Section 09</div>
+          <div class="section-title">Who to find and what to say</div>
+          <div class="rule"></div>
+          <div class="card-label">Connection note , under 300 characters</div>
+          <div class="copy-block">Hi [Name], I am a compliance and financial crime analyst with 2+ years of investigation and risk experience in Australia, targeting AML/CTF roles in Melbourne. I came across your work at [Organisation] and would value connecting with someone in this space.</div>
+
+          <div class="card-label" style="margin-top:20px;">LinkedIn search string</div>
+          <div class="copy-block">"AML" OR "Financial Crime" OR "Compliance" Melbourne VIC</div>
+          <p style="font-size:12px;color:var(--slate);">Filter by: People, 2nd connections, Victoria. Look for AML Analysts, Financial Crime Analysts, Compliance Managers, KYC Analysts, and Fraud Analysts at banks, fintechs, and financial services firms.</p>
+
+          <div class="card-label" style="margin-top:20px;">Eight organisations to target</div>
+
+          <div class="company-card">
+            <div class="company-name">ANZ Bank</div>
+            <div class="company-type">Major Bank , Melbourne HQ</div>
+            <div class="company-row"><span class="company-tag">AML/CTF Analyst</span><span class="company-tag">Financial Crime Analyst</span><span class="company-tag">KYC Analyst</span></div>
+            <div class="company-find">Find: Financial Crime Managers, AML Team Leads, Compliance Officers in the Financial Crime and Fraud Prevention teams</div>
+          </div>
+
+          <div class="company-card">
+            <div class="company-name">NAB (National Australia Bank)</div>
+            <div class="company-type">Major Bank , Melbourne HQ</div>
+            <div class="company-row"><span class="company-tag">AML/CTF Analyst</span><span class="company-tag">Fraud Analyst</span><span class="company-tag">Compliance Analyst</span></div>
+            <div class="company-find">Find: Financial Crime Analysts, Operational Risk Managers, Compliance Leads in the Group Risk and Compliance division</div>
+          </div>
+
+          <div class="company-card">
+            <div class="company-name">Macquarie Group</div>
+            <div class="company-type">Financial Services , Melbourne Office</div>
+            <div class="company-row"><span class="company-tag">Compliance Analyst</span><span class="company-tag">Risk Analyst</span><span class="company-tag">Financial Crime</span></div>
+            <div class="company-find">Find: Risk and Compliance Analysts, Financial Crime Operations leads, AML Program Managers</div>
+          </div>
+
+          <div class="company-card">
+            <div class="company-name">AUSTRAC</div>
+            <div class="company-type">Australian Government Regulator</div>
+            <div class="company-row"><span class="company-tag">AML/CTF Analyst</span><span class="company-tag">Intelligence Analyst</span><span class="company-tag">Compliance Officer</span></div>
+            <div class="company-find">Find: Financial Intelligence Analysts, Compliance Officers, Regulatory Operations staff , connect even before roles are advertised</div>
+          </div>
+
+          <div class="company-card">
+            <div class="company-name">Westpac</div>
+            <div class="company-type">Major Bank , Melbourne Presence</div>
+            <div class="company-row"><span class="company-tag">Financial Crime Analyst</span><span class="company-tag">AML Operations</span><span class="company-tag">Fraud Detection</span></div>
+            <div class="company-find">Find: Financial Crime Analysts in the Financial Crimes and Fraud Management division, AML Operations Managers</div>
+          </div>
+
+          <div class="company-card">
+            <div class="company-name">Deloitte Australia</div>
+            <div class="company-type">Big 4 Advisory , Melbourne</div>
+            <div class="company-row"><span class="company-tag">Risk Advisory Analyst</span><span class="company-tag">Financial Crime Consulting</span><span class="company-tag">AML</span></div>
+            <div class="company-find">Find: Risk Advisory Analysts, Financial Crime Consultants, AML and Regulatory Compliance leads in the Financial Services practice</div>
+          </div>
+
+          <div class="company-card">
+            <div class="company-name">Ebury</div>
+            <div class="company-type">Fintech , Melbourne</div>
+            <div class="company-row"><span class="company-tag">Financial Crime Compliance Analyst</span><span class="company-tag">KYC Analyst</span></div>
+            <div class="company-find">Find: Financial Crime Compliance Analysts, KYC Operations leads, Compliance Managers , active hiring in Melbourne in 2026</div>
+          </div>
+
+          <div class="company-card">
+            <div class="company-name">KPMG Australia</div>
+            <div class="company-type">Big 4 Advisory , Melbourne</div>
+            <div class="company-row"><span class="company-tag">Financial Crime Advisory</span><span class="company-tag">Risk Consulting</span><span class="company-tag">AML</span></div>
+            <div class="company-find">Find: Financial Crime Advisory Analysts, AML Consultants, Risk Management leads in the Financial Services advisory practice</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S10 -->
+    <div id="s10" class="section">
+      <div class="container">
+        <div class="section-pad">
+          <div class="section-num">Section 10</div>
+          <div class="section-title">Action checklist</div>
+          <div class="rule"></div>
+
+          <div class="checklist-group">
+            <div class="checklist-group-label">Day 1 , Foundations</div>
+            <div class="checklist-item"><div class="check-box"></div>Update banner in Canva and upload (1584x396px, dark background)</div>
+            <div class="checklist-item"><div class="check-box"></div>Update photo if current one is in uniform or low quality</div>
+            <div class="checklist-item"><div class="check-box"></div>Enable Open to Work , Recruiters Only , with the six role titles listed in Section 02</div>
+            <div class="checklist-item"><div class="check-box"></div>Remove Bloomberg Terminal, R from pinned top skills</div>
+            <div class="checklist-item"><div class="check-box"></div>Pin AML/CTF Compliance, Financial Crime Investigation, KYC and CDD, Operational Risk Management, Transaction Monitoring as top 5 in that order</div>
+          </div>
+
+          <div class="checklist-group">
+            <div class="checklist-group-label">Day 1 to 2 , Copy</div>
+            <div class="checklist-item"><div class="check-box"></div>Replace headline with primary headline from Section 03</div>
+            <div class="checklist-item"><div class="check-box"></div>Replace About section , remove numbered list, paste copy from Section 04</div>
+            <div class="checklist-item"><div class="check-box"></div>Rewrite Woolworths experience bullets using Section 05 copy , remove numbered format entirely</div>
+            <div class="checklist-item"><div class="check-box"></div>Consolidate Woolworths entries , remove Customer Service Team Member and the short-term relief entry, keep only the two clean roles in Section 05</div>
+            <div class="checklist-item"><div class="check-box"></div>Rewrite FinatriX entry using Section 05 copy</div>
+            <div class="checklist-item"><div class="check-box"></div>Remove all pre-2024 India-based roles (UN intern, IIT ambassador, Skillbee, social media roles, etc.)</div>
+            <div class="checklist-item"><div class="check-box"></div>Add academic projects as a Projects section using Section 05 copy</div>
+            <div class="checklist-item"><div class="check-box"></div>Remove irrelevant certifications (Future of Payment Technologies, Strategic Management Capstone, Investment Banking VE)</div>
+            <div class="checklist-item"><div class="check-box"></div>Add all skills from Section 07 under correct groups</div>
+            <div class="checklist-item"><div class="check-box"></div>Add language cards (English, Tamil, Hindi)</div>
+          </div>
+
+          <div class="checklist-group">
+            <div class="checklist-group-label">Day 1 , Content</div>
+            <div class="checklist-item"><div class="check-box"></div>Publish Day 1 post from Section 08</div>
+            <div class="checklist-item"><div class="check-box"></div>Pin Day 1 post to Featured section once live</div>
+            <div class="checklist-item"><div class="check-box"></div>Upload VaR Backtesting project document to Featured section as Pin 2</div>
+          </div>
+
+          <div class="checklist-group">
+            <div class="checklist-group-label">Day 3 , Outreach</div>
+            <div class="checklist-item"><div class="check-box"></div>Search the eight organisations from Section 09</div>
+            <div class="checklist-item"><div class="check-box"></div>Send 5 to 8 connection requests using the note template from Section 09</div>
+            <div class="checklist-item"><div class="check-box"></div>Follow ANZ, NAB, Macquarie, AUSTRAC, Deloitte Financial Crime, KPMG Risk Advisory, Ebury</div>
+            <div class="checklist-item"><div class="check-box"></div>Follow ACAMS Australia chapter and AUSTRAC LinkedIn page</div>
+          </div>
+
+          <div class="checklist-group">
+            <div class="checklist-group-label">Day 5 and Day 10</div>
+            <div class="checklist-item"><div class="check-box"></div>Publish Day 5 post from Section 08</div>
+            <div class="checklist-item"><div class="check-box"></div>Publish Day 10 post from Section 08</div>
+            <div class="checklist-item"><div class="check-box"></div>Comment on at least two posts per day from AML practitioners, compliance managers, and AUSTRAC-adjacent accounts</div>
+          </div>
+
+          <div class="card" style="margin-top:28px;background:var(--blue-pale);">
+            <p style="margin:0;font-size:13px;color:var(--ink2);">Once rebuilt, this profile will be one of the strongest entry-to-mid level AML/financial crime profiles in Melbourne, because almost no one at this level has documented fraud investigation experience alongside RMIT quantitative risk coursework alongside AML/CTF framework knowledge. That combination is unusual and genuinely useful to financial crime teams. The profile needs to say that clearly. Right now it does not. Give the rebuild two to three weeks before judging results. The Day 10 post on tranche 2 AML reforms is the one most likely to get engagement from exactly the right people.</p>
+          </div>
+
+          <div class="card-label" style="margin-top:24px;">Recommendations , two priority requests</div>
+          <div class="two-col">
+            <div class="card card-accent">
+              <div class="card-label">Priority 1</div>
+              <div class="card-title">Woolworths store manager or area manager</div>
+              <div class="copy-label" style="margin-top:10px;">Request message</div>
+              <div class="copy-block">Hi [Name], I really valued my time working under you at Woolworths, particularly during the period I acted as CSM and led the compliance uplift on SCO operations. I am now targeting financial crime and compliance analyst roles in Melbourne and am building out my LinkedIn profile. Would you be open to writing a short recommendation focused on my compliance, investigation, and risk management work? Happy to make it easy for you and send through the key points if that helps.</div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-label">Priority 2</div>
+              <div class="card-title">RMIT MFin lecturer or academic supervisor</div>
+              <div class="copy-label" style="margin-top:10px;">Request message</div>
+              <div class="copy-block">Hi [Name], I completed my Master of Finance at RMIT under your teaching and received a High Distinction in [subject]. I am now targeting AML/CTF and financial crime roles in Melbourne and would find it valuable to have a recommendation from an academic who can speak to my quantitative risk and compliance work. Would you be open to a short recommendation? I am happy to send through a summary of my projects and achievements if that makes it easier.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+let current = 0;
+const slides = document.querySelectorAll('.post-slide');
+const dots = document.querySelectorAll('.post-dot');
+const total = slides.length;
+function changeSlide(dir) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = Math.max(0, Math.min(total - 1, current + dir));
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+}
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const body = btn.closest('.post-card').querySelector('.post-body');
+    navigator.clipboard.writeText(body.innerText).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy post'; btn.classList.remove('copied'); }, 2000);
+    });
+  });
+});
+</script>
+</body>
+</html>
